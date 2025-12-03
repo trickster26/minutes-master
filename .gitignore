@@ -1,0 +1,29 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Node/NPM (if you add build steps later)
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build/Dist
+*.zip
+dist/
+build/
+
+# Local env/secrets (good practice)
+.env
+.env.local
+secrets.js
+
+# Logs
+*.log

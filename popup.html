@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minutes Master</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">M</div>
+        <span class="brand-name">Minutes Master</span>
+      </div>
+      <div class="header-controls">
+        <button id="themeToggle" class="icon-btn" title="Toggle Theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="optionsBtn" class="icon-btn" title="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Platform Status -->
+      <div id="platformStatus" class="platform-badge hidden">
+        <span class="status-dot"></span>
+        <span id="platformName">Detecting...</span>
+      </div>
+
+      <!-- Recording Controls -->
+      <div class="recording-section">
+        <div id="timerDisplay" class="timer hidden">00:00:00</div>
+
+        <button id="startBtn" class="record-btn">
+          <div class="record-icon"></div>
+          <span>Start Recording</span>
+        </button>
+
+        <button id="stopBtn" class="stop-btn hidden">
+          <div class="stop-icon"></div>
+          <span>Stop & Summarize</span>
+        </button>
+
+        <div id="recordingHint" class="hint-text">
+          Make sure captions are enabled in your meeting
+        </div>
+      </div>
+
+      <!-- Template Selector -->
+      <div class="template-section">
+        <label>Summary Template</label>
+        <select id="summaryTemplate" class="template-select">
+          <!-- Populated by JS -->
+        </select>
+      </div>
+
+      <!-- Transcript Preview (Collapsible) -->
+      <div class="transcript-section">
+        <div class="section-header">
+          <h3>Live Transcript</h3>
+          <button id="clearBtn" class="text-btn">Clear</button>
+        </div>
+        <div id="transcriptLog" class="transcript-log">
+          <div class="empty-state">Waiting for speech...</div>
+        </div>
+      </div>
+
+      <!-- Summary Result (Overlay/Modal style) -->
+      <div id="summaryResult" class="summary-overlay hidden">
+        <div class="summary-header">
+          <h3>Meeting Summary</h3>
+          <div class="summary-actions">
+            <button id="copyBtn" class="action-btn" title="Copy">📋</button>
+            <button id="closeSummaryBtn" class="action-btn" title="Close">✕</button>
+          </div>
+        </div>
+        <div id="summaryContent" class="summary-content markdown-body"></div>
+        <div class="export-bar">
+          <button id="downloadTxtBtn" class="export-btn">TXT</button>
+          <button id="downloadMdBtn" class="export-btn">MD</button>
+          <button id="downloadPdfBtn" class="export-btn">PDF</button>
+          <button id="emailBtn" class="export-btn">Email</button>
+          <button id="notionBtn" class="export-btn notion-btn">Notion</button>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-value" id="totalMeetings">0</span>
+          <span class="stat-label">Meetings</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value" id="timeSaved">0m</span>
+          <span class="stat-label">Time Saved</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="theme-manager.js"></script>
+  <script src="export-manager.js"></script>
+  <script src="templates.js"></script>
+  <script src="statistics.js"></script>
+  <script src="popup.js"></script>
+  <script src="marked.min.js"></script>
+</body>
+
+</html>
